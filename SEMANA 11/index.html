@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio semana 11</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #c477e7 0%, #a24b9e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .links-section {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .link-card {
+            background: linear-gradient(135deg, #cea2e7 0%, #bc82f7 100%);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            flex: 1;
+            min-width: 280px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: white;
+            box-shadow: 0 10px 30px rgba(226, 111, 201, 0.438);
+        }
+
+        .link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(222, 114, 243, 0.6);
+        }
+
+        .link-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .link-card p {
+            font-size: 1em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .links-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Laboratorio 10</h1>
+        
+            <p class="subtitle">Entorno de Desarrollo Web</p>
+        </header>
+
+        <div class="links-section">
+            <a href="maquetacion_10.html" class="link-card">
+                <div class="icon">🏔️</div>
+                <h2>Semana 10</h2>
+                <p>Paisajes</p>
+            
+            </a>
+
+            <a href="maquetacion_11.html" class="link-card">
+                <div class="icon">⚽</div>
+                <h2>Semana 11</h2>
+                <p>Deportes</p>
+                
+            </a>
+        </div>
+
+        <footer>
+            <p><strong>Estudiante:</strong>Dania Payhua </p>
+            <p><strong>Curso:</strong> Entorno de Desarrollo Web</p>
+            
+        </footer>
+        <footer>
+             <p>© Todos los derechos reservados 2025 - Dania Payhua </p>
+        </footer>
+    </div>
+    
+</body>
+</html>

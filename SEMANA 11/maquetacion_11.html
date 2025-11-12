@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deportes en el Perú - Semana 11</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        /* Header con degradado */
+        header {
+            background: linear-gradient(135deg, #c1272d 0%, #e31e24 50%, #ffffff 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #c1272d;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 18px 25px;
+            display: block;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav ul li:last-child a {
+            border-right: none;
+        }
+
+        nav ul li a:hover {
+            background-color: #e31e24;
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Article Section con Float */
+        .article-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-section h2 {
+            color: #c1272d;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #e31e24;
+        }
+
+        /* Ajuste de imágenes flotantes */
+        .sport-image {
+            width: 220px;           /* Tamaño más pequeño y equilibrado */
+            height: auto;
+            margin: 10px 20px;      /* Espacio alrededor de la imagen */
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); /* sombra suave */
+        }
+
+        .sport-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .article-section p {
+            text-align: justify;
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* Grid de Deportistas */
+        .athletes-grid {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .athletes-grid h2 {
+            color: #c1272d;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #e31e24;
+        }
+
+        .athletes-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .athlete-card {
+            flex: 1;
+            min-width: 280px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .athlete-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .athlete-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .athlete-card .sport-name {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .athlete-card p {
+            line-height: 1.7;
+            font-size: 1em;
+        }
+
+        /* Columnas de deportes */
+        .sports-columns {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .sports-columns h2 {
+            color: #c1272d;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #e31e24;
+        }
+
+        .columns-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .column h3 {
+            color: #2d3436;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .column ul {
+            list-style: none;
+        }
+
+        .column ul li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            color: #2d3436;
+            font-size: 1.05em;
+        }
+
+        .column ul li:last-child {
+            border-bottom: none;
+        }
+
+        .column ul li::before {
+            content: "⚡ ";
+            font-weight: bold;
+        }
+
+        /* Sección de logros con diferentes displays */
+        .achievements-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .achievements-section h2 {
+            color: #c1272d;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #e31e24;
+        }
+
+        .achievement-inline {
+            margin: 25px 0;
+        }
+
+        .achievement-inline h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .achievement-inline span {
+            display: inline;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .achievement-block {
+            margin: 25px 0;
+        }
+
+        .achievement-block h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .achievement-block div {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            margin: 12px 0;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .achievement-inline-block {
+            margin: 25px 0;
+        }
+
+        .achievement-inline-block h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .stats-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 25px;
+            margin: 10px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 180px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stats-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-box strong {
+            display: block;
+            font-size: 2.5em;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .stats-box span {
+            color: #2d3436;
+            font-size: 1.1em;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #c1272d 0%, #e31e24 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        footer h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .back-button {
+            display: inline-block;
+            background-color: white;
+            color: #c1272d;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button:hover {
+            background-color: #f5f5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                width: 100%;
+            }
+
+            nav ul li a {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .sport-image {
+                float: none !important;
+                width: 100%;
+                margin: 20px 0;
+            }
+
+            .athletes-container,
+            .columns-container {
+                flex-direction: column;
+            }
+
+            .stats-box {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>⚽ Deportes en el Perú</h1>
+    </header>
+
+    <!-- Container Principal -->
+    <div class="container">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h2>El Deporte Peruano: Orgullo Nacional</h2>
+            <p>
+                El Perú tiene una rica tradición deportiva que abarca desde deportes de equipo como el fútbol 
+                y vóleibol hasta disciplinas individuales como el surf, atletismo y deportes de montaña. 
+                Nuestros atletas han conquistado importantes logros en competencias internacionales, llevando 
+                el nombre del Perú a lo más alto del podio mundial.
+            </p>
+        </section>
+
+        <!-- Sección Fútbol con Float Left -->
+        <article id="futbol" class="article-section clearfix">
+            <h2>⚽ Fútbol: La Pasión de un País</h2>
+            <div class="sport-image float-left"><img src="seleccion peruana.png" alt="futbol_peruano"><br>⚽</div>
+            <p>
+                El fútbol es sin duda el deporte más popular en el Perú. La selección peruana, conocida como 
+                "La Blanquirroja", tiene una historia gloriosa que incluye la clasificación al Mundial de Rusia 
+                2018 después de 36 años de ausencia. El fútbol peruano ha dado grandes figuras como Teófilo 
+                Cubillas, considerado uno de los mejores jugadores sudamericanos de todos los tiempos.
+            </p>
+            <p>
+                La Copa América de 1975, ganada por el Perú en su propia casa, representa uno de los momentos 
+                más gloriosos del deporte nacional. Aquella selección, dirigida por Marcos Calderón, derrotó 
+                a Colombia en la final y se consagró como el mejor equipo de América. El estadio Nacional de 
+                Lima, con capacidad para más de 40,000 espectadores, es el templo del fútbol peruano y ha sido 
+                testigo de inolvidables victorias y celebraciones.
+            </p>
+            <p>
+                En la actualidad, jugadores como Paolo Guerrero, el máximo goleador histórico de la selección, 
+                y Christian Cueva han mantenido viva la pasión futbolística del país. Los clásicos entre 
+                Universitario de Deportes y Alianza Lima paralizan al país entero, demostrando que el fútbol 
+                es más que un deporte: es parte de la identidad cultural peruana.
+            </p>
+        </article>
+
+        <!-- Sección Vóleibol con Float Right -->
+        <article id="voleibol" class="article-section clearfix">
+            <h2>🏐 Vóleibol: Las Reinas del Pacífico</h2>
+            <div class="sport-image float-right"><img src="seleccion de voley.png" alt="voleibol"><br>🏐</div>
+            <p>
+                El vóleibol femenino peruano alcanzó su edad dorada en las décadas de 1980 y 1990, cuando la 
+                selección peruana se convirtió en una potencia mundial. Bajo la dirección del legendario 
+                entrenador Man Bok Park, las voleibolistas peruanas conquistaron dos subcampeonatos mundiales 
+                (1982 y 1986) y múltiples medallas en campeonatos sudamericanos y Juegos Panamericanos.
+            </p>
+            <p>
+                Cecilia Tait, "La Zurda del Oro", es considerada una de las mejores jugadoras de vóleibol de 
+                todos los tiempos. Su potente remate y liderazgo en la cancha la convirtieron en un ícono 
+                deportivo nacional. Junto a ella, jugadoras como Gaby Pérez del Solar, Natalia Málaga, Denisse 
+                Fajardo y Cenaida Uribe formaron un equipo legendario que puso al Perú en el mapa del vóleibol 
+                mundial.
+            </p>
+            <p>
+                Hoy en día, el vóleibol sigue siendo uno de los deportes más seguidos en el Perú. Las nuevas 
+                generaciones de jugadoras continúan la tradición, compitiendo en ligas internacionales y 
+                manteniendo viva la esperanza de volver a los días de gloria. El vóleibol ha demostrado ser 
+                un deporte que une a los peruanos y genera un profundo sentimiento de orgullo nacional.
+            </p>
+        </article>
+
+        <!-- Sección Surf con múltiples floats -->
+        <article id="surf" class="article-section clearfix">
+            <h2>🏄‍♂️ Surf: Conquistando las Olas del Pacífico</h2>
+            <div class="sport-image float-left"><img src="surft.png" alt="surf_peruano"><br>🏄‍♂️</div>
+            <div class="sport-image float-right"><img src="olas.jpg" alt="olas_peruanas"><br>🌊</div>
+            <p>
+                El Perú tiene algunas de las mejores olas del mundo para la práctica del surf. Con más de 3,000 
+                kilómetros de costa, el país ofrece condiciones ideales para este deporte durante todo el año. 
+                Playas como Chicama, que tiene la ola izquierda más larga del mundo, y Máncora en el norte, 
+                atraen a surfistas de todo el planeta.
+            </p>
+            <p>
+                Sofía Mulanovich hizo historia en 2004 al convertirse en la primera sudamericana en ganar el 
+                Campeonato Mundial de Surf de la ASP (Association of Surfing Professionals). Este logro puso al 
+                Perú en el mapa del surf internacional y inspiró a toda una generación de jóvenes surfistas 
+                peruanos. Mulanovich no solo ganó el título mundial, sino que también conquistó múltiples 
+                campeonatos panamericanos y sudamericanos.
+            </p>
+            <p>
+                Otros destacados surfistas peruanos incluyen a Analí Gómez, Miguel Tudela y Lucca Mesinas, 
+                quienes han competido exitosamente en circuitos internacionales. El surf no solo es un deporte 
+                en el Perú, sino también un estilo de vida que conecta a las comunidades costeras con el océano 
+                Pacífico. En 2021, el surf debutó como deporte olímpico en Tokio, consolidando su importancia 
+                a nivel mundial.
+            </p>
+        </article>
+
+        <!-- Grid de Deportistas Destacados -->
+        <section id="deportistas" class="athletes-grid">
+            <h2>🏆 Deportistas Peruanos Destacados</h2>
+            <div class="athletes-container">
+                <div class="athlete-card">
+                    <h3>Paolo Guerrero</h3>
+                    <p class="sport-name">Fútbol</p>
+                    <p>
+                        Máximo goleador histórico de la selección peruana con más de 39 goles. Ha jugado en 
+                        clubes de prestigio en Europa y Sudamérica. Su liderazgo fue clave en la clasificación 
+                        al Mundial Rusia 2018.
+                    </p>
+                </div>
+                <div class="athlete-card">
+                    <h3>Cecilia Tait</h3>
+                    <p class="sport-name">Vóleibol</p>
+                    <p>
+                        Considerada la mejor voleibolista peruana de todos los tiempos. Subcampeona mundial en 
+                        dos ocasiones (1982 y 1986). Su potente remate la convirtió en leyenda del deporte 
+                        peruano.
+                    </p>
+                </div>
+                <div class="athlete-card">
+                    <h3>Sofía Mulanovich</h3>
+                    <p class="sport-name">Surf</p>
+                    <p>
+                        Primera sudamericana en ganar el Campeonato Mundial de Surf (2004). Múltiple campeona 
+                        panamericana y una de las surfistas más exitosas de la historia latinoamericana.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="back-button">← Volver al Inicio</a>
+    </footer>
+
+</body>
+</html>

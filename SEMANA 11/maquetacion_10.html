@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paisajes del Perú - Semana 10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #721e64 0%, #bb38c7 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #752a98;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            display: block;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Section with Float */
+        .section-float {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: auto;
+        }
+
+        .section-float h2 {
+            color: #ba68c5;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #a24cad;
+            padding-bottom: 10px;
+        }
+
+        .image-box {
+            width: 300px;
+            height: auto;
+            margin: 15px;
+            border-radius: 10px;
+            overflow: hidden; /* evita que la imagen se salga */
+        }
+
+        .image-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .section-float p {
+            text-align: justify;
+            line-height: 1.8;
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        /* Grid Section */
+        .section-grid {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-grid h2 {
+            color: #c44dcf;
+            margin-bottom: 25px;
+            font-size: 2em;
+            text-align: center;
+            border-bottom: 3px solid #982a98;
+            padding-bottom: 10px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 280px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .card p {
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        /* Display Examples */
+        .display-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .display-section h2 {
+            color: #cc51bc;
+            margin-bottom: 25px;
+            font-size: 2em;
+            border-bottom: 3px solid #e999e9;
+            padding-bottom: 10px;
+        }
+
+        .inline-example span {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .block-example div {
+            background-color: #2196F3;
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .inline-block-example div {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 5px;
+            width: 200px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #a652b1;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            background-color: #b459a0;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #c233a3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .image-box {
+                float: none !important;
+                width: 100%;
+                margin: 15px 0;
+            }
+
+            .cards-container {
+                flex-direction: column;
+            }
+
+            .inline-block-example div {
+                display: block;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🏔️ Paisajes del Perú</h1>
+        <p>Descubre la belleza natural de nuestro país</p>
+    </header>
+
+    <!-- Container -->
+    <div class="container">
+        
+        <!-- Section 1: Float Left -->
+        <section id="machu-picchu" class="section-float">
+            <h2>Machu Picchu - Maravilla del Mundo</h2>
+            <div class="image-box float-left"><img src="machupichu.jpg" alt="Machu Picchu"></div>
+            <p>
+                Machu Picchu es una ciudadela inca ubicada en las alturas de las montañas de los Andes en Perú, 
+                por encima del valle del río Urubamba. Construida en el siglo XV y posteriormente abandonada, 
+                es reconocida por sus sofisticadas construcciones de piedra seca que fusionan enormes bloques 
+                sin el uso de mortero. Esta antigua ciudad inca es uno de los destinos turísticos más visitados 
+                del mundo y fue declarada Patrimonio de la Humanidad por la UNESCO en 1983.
+            </p>
+            <p>
+                La arquitectura de Machu Picchu es impresionante y demuestra el avanzado conocimiento de los incas 
+                en ingeniería y astronomía. El sitio incluye templos, palacios, terrazas y canales de agua que 
+                siguen funcionando perfectamente después de más de 500 años. La ciudadela está dividida en dos 
+                áreas principales: la zona agrícola con sus terrazas de cultivo y la zona urbana donde vivían 
+                los habitantes. Los expertos creen que Machu Picchu servía como santuario religioso y lugar de 
+                descanso para el emperador inca Pachacútec.
+            </p>
+        </section>
+
+        <!-- Section 2: Float Right -->
+        <section id="amazonia" class="section-float">
+            <h2>La Selva Amazónica Peruana</h2>
+            <div class="image-box float-right"><img src="el lago amazonas.jpg" alt="La Selva Amazónica Peruana"></div>
+            <p>
+                La Amazonía peruana representa el 60% del territorio nacional y alberga la mayor biodiversidad 
+                del planeta. Esta vasta región tropical es hogar de miles de especies de plantas, animales y 
+                culturas indígenas ancestrales. El río Amazonas, que nace en los Andes peruanos, es el río más 
+                caudaloso del mundo y atraviesa esta impresionante selva tropical.
+            </p>
+            <p>
+                La selva amazónica no solo es importante para el Perú, sino para todo el planeta. Funciona como 
+                el "pulmón del mundo", produciendo el 20% del oxígeno de la Tierra y regulando el clima global. 
+                La región de Iquitos, capital de la Amazonía peruana, solo es accesible por río o avión, lo que 
+                la convierte en una de las ciudades más grandes del mundo sin acceso por carretera. La biodiversidad 
+                de la Amazonía peruana incluye jaguares, delfines rosados, anacondas, guacamayos y miles de especies 
+                de plantas medicinales que han sido utilizadas por comunidades indígenas durante milenios.
+            </p>
+        </section>
+
+        <!-- Section 3: Multiple Floats -->
+        <section class="section-float">
+            <h2>Diversidad de Paisajes</h2>
+            <div class="image-box float-left"><img src="cordillera.jpg" alt="cordillera"></div>
+            <div class="image-box float-right"><img src="el lago titicaca.jpg" alt="lago-titicaca"></div>
+            <p>
+                El Perú es uno de los países con mayor diversidad geográfica del mundo. Desde las costas del 
+                Pacífico hasta las cumbres nevadas de los Andes y la exuberante selva amazónica, cada región 
+                ofrece paisajes únicos y espectaculares. La Cordillera Blanca, ubicada en Áncash, es la cadena 
+                montañosa tropical más alta del mundo, con más de 50 picos que superan los 6,000 metros de altura.
+            </p>
+            <p>
+                El Lago Titicaca, situado a 3,812 metros sobre el nivel del mar en la frontera entre Perú y 
+                Bolivia, es el lago navegable más alto del mundo. Sus aguas azules profundas están rodeadas de 
+                comunidades ancestrales que mantienen vivas tradiciones milenarias. Las islas flotantes de los 
+                Uros, construidas completamente de totora, son un testimonio de la ingeniosa adaptación humana 
+                a condiciones extremas de altitud.
+            </p>
+        </section>
+
+        <!-- Section 4: Cards with Display -->
+        <section id="regiones" class="section-grid">
+            <h2>Las Tres Regiones Naturales del Perú</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <h3>🏖️ Costa</h3>
+                    <p>
+                        La costa peruana se extiende por 2,500 km a lo largo del Océano Pacífico. Incluye el 
+                        desierto de Atacama, playas hermosas, valles fértiles y ciudades modernas. Lima, la 
+                        capital, alberga a más de 10 millones de habitantes.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>⛰️ Sierra</h3>
+                    <p>
+                        La región andina alberga imponentes montañas, nevados, valles interandinos y culturas 
+                        ancestrales. Aquí se encuentran Cusco, el Valle Sagrado y las famosas terrazas 
+                        agrícolas incas que todavía se utilizan hoy.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>🌳 Selva</h3>
+                    <p>
+                        La Amazonía peruana es la región más extensa del país y la más biodiversa. Contiene 
+                        miles de especies endémicas, ríos caudalosos, comunidades nativas y reservas naturales 
+                        que protegen ecosistemas únicos en el mundo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="back-button">← Volver al Inicio</a>
+    </footer>
+
+</body>
+</html>
